@@ -32,8 +32,8 @@ private:
 private:
     GLFWwindow* m_Handle;
 
-    static uint32_t s_Width;
-    static uint32_t s_Height;
+    uint32_t m_Width;
+    uint32_t m_Height;
 
-    static std::vector<WindowResizeCallback> s_ResizeCallbacks;
+    std::vector<WindowResizeCallback> m_ResizeCallbacks;
 };
