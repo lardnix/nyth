@@ -1,0 +1,55 @@
+BasedOnStyle: LLVM
+
+Language: Cpp
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+ColumnLimit: 150
+
+AccessModifierOffset: -4
+NamespaceIndentation: None
+
+BreakBeforeBraces: Allman
+
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+BreakConstructorInitializersBeforeComma: false
+
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+SortIncludes: true
+
+SpaceBeforeParens: ControlStatements
+
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpaceInEmptyParentheses: false
+
+Cpp11BracedListStyle: true
+
+AlignAfterOpenBracket: Align
+AlignOperands: true
+AlignConsecutiveAssignments: true
+
+BinPackArguments: false
+BinPackParameters: false
+
+FixNamespaceComments: true
+
+Standard: Latest
+
+DerivePointerAlignment: false
+
+ReflowComments: true
+
+IndentCaseLabels: true
+
+EmptyLineBeforeAccessModifier: LogicalBlock
+
+IncludeBlocks: Preserve
