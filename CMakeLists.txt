@@ -28,9 +28,18 @@ target_include_directories(glad INTERFACE vendor/glad/include)
 add_library(stb INTERFACE)
 target_include_directories(stb INTERFACE vendor/stb/include)
 
+option(NYTH_UTILS "Build developer utilities" ON)
+
 file(GLOB_RECURSE NYTH_SOURCES src/*.cpp src/*.hpp)
+list(FILTER NYTH_SOURCES EXCLUDE REGEX ".*/Utils/.*")
 
 add_executable(nyth)
 
 target_sources(nyth PRIVATE ${NYTH_SOURCES})
 target_link_libraries(nyth PRIVATE OpenGL::GL glfw glad stb)
+
+if (NYTH_UTILS)
+    file(GLOB_RECURSE NYTH_UTILS_SOURCES src/Utils/*.cpp src/Utils/*.hpp)
+    target_sources(nyth PRIVATE ${NYTH_UTILS_SOURCES})
+    target_compile_definitions(nyth PRIVATE NYTH_UTILS)
+endif()

@@ -27,6 +27,7 @@ public:
 private:
     static void ErrorCallback(int error, const char* description);
     static void ResizeCallback(GLFWwindow* window, int width, int height);
+    static void KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods);
 
 private:
     GLFWwindow* m_Handle;

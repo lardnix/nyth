@@ -4,18 +4,6 @@
 
 #include <glad/gl.h>
 
-#define STB_IMAGE_WRITE_IMPLEMENTATION
-#include <stb/stb_image_write.h>
-
-void SaveScreenshot()
-{
-    std::vector<unsigned char> pixels(1920 * 1080 * 3);
-    glReadPixels(0, 0, 1920, 1080, GL_RGB, GL_UNSIGNED_BYTE, pixels.data());
-
-    stbi_flip_vertically_on_write(true);
-    stbi_write_png("render.png", 1920, 1080, 3, pixels.data(), 1920 * 3);
-}
-
 void UpdateViewport(uint32_t width, uint32_t height)
 {
     glViewport(0, 0, width, height);
@@ -81,10 +69,6 @@ int main()
 
     while (!window.ShouldClose())
     {
-
-        if (glfwGetKey(window.GetHandle(), GLFW_KEY_F1) == GLFW_PRESS)
-            SaveScreenshot();
-
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 

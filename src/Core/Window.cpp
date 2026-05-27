@@ -1,5 +1,8 @@
 #include "Window.hpp"
-#include "GLFW/glfw3.h"
+
+#ifdef NYTH_UTILS
+#include "../Utils/Screenshot.hpp"
+#endif
 
 #include <glad/gl.h>
 
@@ -26,6 +29,14 @@ void Window::ResizeCallback(GLFWwindow* window, int width, int height)
         callback(s_Width, s_Height);
 }
 
+void Window::KeyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
+{
+#ifdef NYTH_UTILS
+    if (key == GLFW_KEY_F1 && action == GLFW_PRESS)
+        Utils::Screenshot::Capture(s_Width, s_Height);
+#endif
+}
+
 Window::Window(const std::string& title, uint32_t width, uint32_t height)
 {
     glfwSetErrorCallback(ErrorCallback);
@@ -48,6 +59,7 @@ Window::Window(const std::string& title, uint32_t width, uint32_t height)
     gladLoadGL(glfwGetProcAddress);
 
     glfwSetWindowSizeCallback(m_Handle, ResizeCallback);
+    glfwSetKeyCallback(m_Handle, KeyCallback);
 }
 
 Window::~Window()
