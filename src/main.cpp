@@ -1,15 +1,11 @@
-#include <vector>
-#define GLFW_INCLUDE_NONE
+#include "Core/Window.hpp"
+
 #include <GLFW/glfw3.h>
 
-#define GLAD_GL_IMPLEMENTATION
 #include <glad/gl.h>
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb/stb_image_write.h>
-
-#include <cstdlib>
-#include <print>
 
 void SaveScreenshot()
 {
@@ -20,40 +16,16 @@ void SaveScreenshot()
     stbi_write_png("render.png", 1920, 1080, 3, pixels.data(), 1920 * 3);
 }
 
-void OnWindowResize(GLFWwindow* window, int width, int height)
+void UpdateViewport(uint32_t width, uint32_t height)
 {
     glViewport(0, 0, width, height);
 }
 
 int main()
 {
-    if (!glfwInit())
-    {
-        std::println("[ERROR]: Failed to init GLFW.");
-        return EXIT_FAILURE;
-    }
+    Window window("Nyth", 1280, 720);
 
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-    glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
-    glfwWindowHint(GLFW_MAXIMIZED, GLFW_TRUE);
-
-    GLFWwindow* window = glfwCreateWindow(1280, 720, "Nyth", nullptr, nullptr);
-    if (window == nullptr)
-    {
-        glfwTerminate();
-        std::println("[ERROR]: Failed to create GLFW window.");
-        return EXIT_FAILURE;
-    }
-
-    glfwMakeContextCurrent(window);
-    glfwSwapInterval(0);
-
-    gladLoadGL(glfwGetProcAddress);
-
-    glfwSetWindowSizeCallback(window, OnWindowResize);
+    window.OnResize(UpdateViewport);
 
     uint32_t vao;
     glCreateVertexArrays(1, &vao);
@@ -107,10 +79,10 @@ int main()
     glDeleteShader(vertexShader);
     glDeleteShader(fragmentShader);
 
-    while (!glfwWindowShouldClose(window))
+    while (!window.ShouldClose())
     {
 
-        if (glfwGetKey(window, GLFW_KEY_F1) == GLFW_PRESS)
+        if (glfwGetKey(window.GetHandle(), GLFW_KEY_F1) == GLFW_PRESS)
             SaveScreenshot();
 
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
@@ -124,8 +96,8 @@ int main()
         glBindVertexArray(0);
         glUseProgram(0);
 
-        glfwSwapBuffers(window);
-        glfwPollEvents();
+        window.SwapBuffers();
+        window.PollEvents();
     }
 
     glDeleteProgram(program);
@@ -133,7 +105,4 @@ int main()
     glDeleteBuffers(1, &ebo);
     glDeleteBuffers(1, &vbo);
     glDeleteVertexArrays(1, &vao);
-
-    glfwDestroyWindow(window);
-    glfwTerminate();
 }
